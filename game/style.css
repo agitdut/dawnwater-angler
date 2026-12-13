@@ -1,0 +1,61 @@
+/* Dawnwater Angler page shell: the lake fills the frame, nothing else. */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(120% 120% at 50% 0%, #274b73 0%, #101e33 55%, #081120 100%);
+  font-family: Georgia, 'Times New Roman', serif;
+  color: #f7f3e8;
+}
+
+#stage {
+  width: min(98vw, calc(98vh * 16 / 9));
+  padding: 10px;
+}
+
+#game {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.14);
+  outline: none;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#game:focus-visible {
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55), 0 0 0 3px #ffd166;
+}
+
+#caption {
+  margin: 10px 4px 0;
+  text-align: center;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: rgba(247, 243, 232, 0.82);
+}
+
+/* Screenshot staging: the lake fills the whole frame. */
+body.shot { display: block; background: #101e33; }
+body.shot #stage { width: 100vw; padding: 0; }
+body.shot #game { border-radius: 0; box-shadow: none; }
+body.shot #caption { display: none; }
+
+kbd {
+  display: inline-block;
+  padding: 0 6px;
+  margin: 0 1px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.1);
+  font-family: system-ui, sans-serif;
+  font-size: 12.5px;
+  font-weight: 700;
+}
